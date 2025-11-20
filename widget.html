@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Ticket Widget</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/widget-page.css">
+  <style>
+
+  .column-md{
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 2px solid var(--neutral-300);
+    border-radius: 10px;
+    background-color: #99c5f7d4;
+    text-align: center;
+  }
+  button:hover {
+      background: #1565c0;
+  }
+  .answer-box.correct {
+      background: #c8e6c9;
+      border: 2px solid #388e3c;
+    }
+  .answer-box.incorrect {
+      background: #ffcdd2;
+      border: 2px solid #d32f2f;
+    }
+  .feedback {
+      font-size: 1em;
+      margin-top: 10px;
+      min-height: 24px;
+  }
+  .feedback.correct {
+      color: #388e3c;
+      font-weight: bold;
+   }
+  .feedback.incorrect {
+      color: #d32f2f;
+      font-weight: bold;
+    }
+  .explanation {
+      font-size: 1em;
+      color: #333;
+      margin-bottom: 16px;
+   } 
+
+    </style>
+</head>
+
+<body>
+  <div class="column column-md">
+    <h2>If 4 movie tickets cost $56</h2>
+    <div class="explanation">
+      Find the<b> price for one ticket.</b> what is the cost per ticket?
+    </div>
+    <div class="answer-box" id="answer-box">
+      <span><b>1 Ticket</b> = </span>
+      <span id="answer-value">?</span>
+    </div>
+    <div class="input-group">
+      <input type="text" id="value-input" placeholder="Type a number..." />
+      <button id="set-btn">Check Price</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="explanation" id="change-explanation">
+      Try typing a value and clicking "Check Price" to see if you are <b>correct</b>.
+    </div>
+  </div>
+  <script type="module">
+    import { WidgetPage } from "../js/WidgetPage.js";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const widgetPage = new WidgetPage("widget-page-template", document.body);
+    });
+  </script>
+  <script>
+    const answerValue = document.getElementById('answer-value');    const valueInput = document.getElementById('value-input');
+    const setBtn = document.getElementById('set-btn');
+    const answerBox = document.getElementById('answer-box');
+    const feedback = document.getElementById('feedback');
+    const changeExplanation = document.getElementById('change-explanation');
+
+    function checkAnswer() {
+          const value = valueInput.value.trim();
+          answerValue.textContent = value || '?';
+          if (value === "14") {
+            answerBox.classList.remove('incorrect');
+            answerBox.classList.add('correct');
+            feedback.textContent = "Great job! $14 is correct.";
+            feedback.className = "feedback correct";
+            changeExplanation.style.display = "none"; // Hide explanation
+
+
+          } else if (value === "") {
+            answerBox.classList.remove('correct', 'incorrect');
+            feedback.textContent = "";
+            feedback.className = "feedback";
+          } else {
+            answerBox.classList.remove('correct');
+            answerBox.classList.add('incorrect');
+            feedback.textContent = "Try again! Hint: Divide $56 by 4.";
+            feedback.className = "feedback incorrect";
+          }
+          valueInput.value = '';
+          valueInput.focus();
+        }
+
+        setBtn.addEventListener('click', checkAnswer);
+        
+    valueInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        setBtn.click();
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>
